@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITR AI Agent — Your AI Chartered Accountant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-left">
+        <div class="logo">₹</div>
+        <div>
+          <h1>ITR AI Agent</h1>
+          <p>Your AI Chartered Accountant &middot; AY 2026-27</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="historyBtn" title="Previous returns">History</button>
+        <button id="resetBtn" title="Start a fresh return">New return</button>
+        <button id="logoutBtn" title="Sign out" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <div id="authView" class="auth-view" hidden>
+      <div class="auth-card">
+        <div class="logo auth-logo">₹</div>
+        <h2 id="authTitle">Sign in</h2>
+        <p class="auth-sub">Your tax details are saved to your account, encrypted, so you can continue any time.</p>
+        <form id="authForm">
+          <input type="email" id="authEmail" placeholder="Email" required autocomplete="email" />
+          <input type="password" id="authPassword" placeholder="Password (min 8 characters)" required autocomplete="current-password" minlength="8" />
+          <label id="consentRow" class="consent-row" hidden>
+            <input type="checkbox" id="consentBox" />
+            <span>I agree to the <a href="/privacy.html" target="_blank">Privacy Policy</a> and consent to my financial information being processed to prepare my tax return.</span>
+          </label>
+          <p id="authError" class="auth-error" hidden></p>
+          <p id="authInfo" class="auth-info" hidden></p>
+          <button type="submit" id="authSubmit">Sign in</button>
+        </form>
+        <p class="auth-toggle">New here? <a href="#" id="authToggle">Create an account</a></p>
+        <p class="auth-toggle"><a href="#" id="forgotLink">Forgot password?</a></p>
+      </div>
+    </div>
+
+    <div id="verifyBanner" class="verify-banner" hidden>
+      Please verify your email address — check your inbox.
+      <a href="#" id="resendVerify">Resend email</a>
+    </div>
+
+    <div id="historyPanel" class="history-panel" hidden>
+      <div class="history-head">
+        <strong>Previous returns</strong>
+        <button id="historyClose" title="Close">✕</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+
+    <main id="chat"></main>
+
+    <footer>
+      <div id="fileChips"></div>
+      <form id="composer">
+        <label for="fileInput" class="attach" title="Attach Form 16 / documents (PDF)">📎</label>
+        <input type="file" id="fileInput" accept="application/pdf" multiple hidden />
+        <textarea id="messageInput" rows="1" placeholder="Type a message… (attach your Form 16 to get started)"></textarea>
+        <button type="submit" id="sendBtn" title="Send">➤</button>
+      </form>
+      <p class="disclaimer">
+        Prototype — verify all figures with Form 26AS/AIS before filing. Does not e-file.
+        &nbsp;·&nbsp; <a href="/privacy.html" target="_blank">Privacy</a>
+        &nbsp;·&nbsp; <a href="/api/export" id="exportLink">Export my data</a>
+        &nbsp;·&nbsp; <a href="#" id="deleteAccountLink">Delete account</a>
+      </p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

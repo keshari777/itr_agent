@@ -1,0 +1,23 @@
+{
+  "name": "itr-ai-agent",
+  "version": "0.1.0",
+  "description": "AI CA agent prototype that prepares your Indian Income Tax Return (ITR) from Form 16 and other details",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:engine": "node lib/taxEngine.test.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1090.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^8.6.0",
+    "helmet": "^8.3.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^9.0.3",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

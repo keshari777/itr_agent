@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ITR AI Agent</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .privacy { max-width: 720px; margin: 0 auto; padding: 32px 20px 60px; line-height: 1.65; font-size: 14.5px; }
+    .privacy h1 { font-size: 24px; margin-bottom: 4px; }
+    .privacy .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .privacy h2 { font-size: 17px; margin: 22px 0 8px; }
+    .privacy ul { margin: 8px 0 8px 22px; }
+    .privacy a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="privacy">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 20 July 2026</p>
+
+    <p>ITR AI Agent ("the Service") helps you prepare your Indian Income Tax Return. Because tax preparation involves sensitive personal and financial information, this policy explains exactly what we collect, why, and your rights under India's Digital Personal Data Protection Act, 2023 (DPDP Act).</p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Account data:</strong> your email address and a hashed form of your password (we never store the password itself).</li>
+      <li><strong>Tax preparation data you choose to share:</strong> the contents of your conversations, including figures extracted from documents you upload (e.g. Form 16) — salary, TDS, PAN, deductions, and (if you provide it) bank account details for refund.</li>
+    </ul>
+
+    <h2>What we do NOT store</h2>
+    <ul>
+      <li>Uploaded PDF files themselves — only the text extracted from them, inside your conversation.</li>
+      <li>PDF passwords — used once in memory to unlock the file, never written to disk.</li>
+    </ul>
+
+    <h2>Why we process it</h2>
+    <p>Solely to prepare your income-tax computation and let you resume past conversations. We do not sell or share your data for advertising.</p>
+
+    <h2>Where it goes</h2>
+    <ul>
+      <li><strong>Storage:</strong> your conversations are stored encrypted (AES-256-GCM) on the Service's server.</li>
+      <li><strong>AI processing:</strong> your messages and extracted document text are sent to Amazon Web Services (Amazon Bedrock, DeepSeek V3.2 model) to generate responses. Per AWS policy, Bedrock does not use your inputs to train models.</li>
+      <li><strong>Email:</strong> your email address is used for account verification and password reset messages only.</li>
+    </ul>
+
+    <h2>Retention</h2>
+    <p>Your data is retained until you delete it. You can delete individual returns (History → 🗑) or your entire account and all data at any time.</p>
+
+    <h2>Your rights (DPDP Act)</h2>
+    <ul>
+      <li><strong>Access / portability:</strong> download everything we hold about you via "Export my data" in the app.</li>
+      <li><strong>Erasure:</strong> "Delete account" permanently removes your account and all stored conversations.</li>
+      <li><strong>Correction:</strong> tell the assistant to correct any figure, or delete and re-create a return.</li>
+      <li><strong>Consent withdrawal:</strong> deleting your account withdraws consent entirely.</li>
+    </ul>
+
+    <h2>Important disclaimer</h2>
+    <p>The Service is an assistive tool, not a substitute for a Chartered Accountant, and does not e-file returns. Verify all figures against Form 26AS/AIS before filing.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions or grievances, contact the operator of this deployment.</p>
+
+    <p><a href="/">← Back to the app</a></p>
+  </div>
+</body>
+</html>
