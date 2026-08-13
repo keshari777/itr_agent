@@ -79,7 +79,8 @@
 
   "house_property": {
     "standard_deduction_pct": 0.30,
-    "note": "s.24(a): flat 30% standard deduction on net annual value (rent received here, simplified — no unrealized-rent/vacancy adjustment yet). Applies in both regimes.",
+    "hp_loss_setoff_cap_other_heads": 200000,
+    "note": "s.24(a): flat 30% standard deduction on net annual value (rent received here, simplified — no unrealized-rent/vacancy adjustment yet). Applies in both regimes. s.71(3A): aggregate house-property loss set off against OTHER heads in the same year is capped at Rs 2,00,000 (old regime only — new regime disallows inter-head set-off entirely per s.115BAC(2)(ii), intra-head/carry-forward only). This cap is a distinct provision from the s.24(b) self-occupied interest cap even though both happen to be Rs 2,00,000 today — do not assume they'll always match.",
     "sources": {
       "primary": ["https://www.incometaxindia.gov.in/pages/acts/income-tax-act.aspx"]
     }
@@ -129,7 +130,7 @@
     "installments_presumptive_44ad_44ada": [["03-15", 1.00]],
     "tolerance_first_two": [0.12, 0.36],
     "deferred_income_relief_234c": "No 234C interest on shortfall attributable to capital gains, dividend, lottery/games winnings, or first-time business income arising AFTER an instalment date, if the tax on it is paid in remaining instalments or by 31 March (proviso to s.234C(1))",
-    "fee_234f": {"above_5l_income": 5000, "upto_5l_income": 1000},
+    "fee_234f": {"income_cutoff": 500000, "above_cutoff": 5000, "at_or_below_cutoff": 1000},
     "fee_234i_revised_after_dec31": "Fee under s.234I on revised returns filed after 31 Dec of the AY-1 year, up to 31 Mar (Finance Act 2026) — amount per the Act; verify before quoting",
     "rounding": "Rule 119A: each interest base rounds DOWN to nearest 100; part-months count as full",
     "sources": {
@@ -171,6 +172,32 @@
     },
     "sources": {
       "primary": ["https://www.incometaxindia.gov.in/pages/acts/income-tax-act.aspx", "https://www.incometax.gov.in/iec/foportal/help/individual/deductions"]
+    }
+  },
+
+  "residency": {
+    "resident_test_days_in_fy": 182,
+    "resident_test_alt_days_in_fy": 60,
+    "resident_test_alt_days_in_fy_high_income_citizen_pio": 120,
+    "resident_test_alt_days_in_fy_high_income_threshold": 1500000,
+    "resident_test_days_in_preceding_4_years": 365,
+    "deemed_resident_income_threshold": 1500000,
+    "deemed_resident_note": "s.6(1A): an Indian citizen with total income (excluding foreign sources) exceeding Rs 15L, who is not liable to tax in any other country/territory by reason of domicile/residence, is deemed resident-but-not-ordinarily-resident — applies only where the day-count tests don't already make the person resident.",
+    "rnor_test_resident_years_out_of_10": 2,
+    "rnor_test_days_out_of_7_years": 729,
+    "rnor_note": "RNOR if, in the 10 years preceding the relevant FY, resident in India for 2 years or fewer, OR present in India for 729 days or fewer during the preceding 7 years.",
+    "sources": {
+      "primary": ["https://www.incometaxindia.gov.in/pages/acts/income-tax-act.aspx"]
+    }
+  },
+
+  "foreign_tax_credit": {
+    "rule": "128",
+    "method": "Lower of: foreign tax actually paid on the doubly-taxed income, or (average Indian tax rate on total income x foreign-source income included in total income).",
+    "form": "67",
+    "form_67_note": "Form 67 must be filed on or before the end of the relevant assessment year to claim FTC (CBDT circulars have permitted late filing in some years — do not rely on that without checking the current year's circular).",
+    "sources": {
+      "primary": ["https://www.incometaxindia.gov.in/pages/rules/income-tax rules.aspx"]
     }
   },
 

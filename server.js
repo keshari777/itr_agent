@@ -8,7 +8,7 @@ const rateLimit = require("express-rate-limit");
 const { BedrockRuntimeClient, ConverseCommand } = require("@aws-sdk/client-bedrock-runtime");
 const { extractPdfText } = require("./lib/pdfText");
 const { classifyDocument, upsertDocument, pinnedDocsText } = require("./lib/documents");
-const { computeTax } = require("./lib/taxEngine");
+const { computeTax, recommendItrForm, computeAdvanceTaxInterest } = require("./lib/taxEngine");
 const { SYSTEM_PROMPT, TOOLS } = require("./lib/agentConfig");
 const store = require("./lib/store");
 const auth = require("./lib/auth");
@@ -367,9 +367,13 @@ app.post("/api/chat", chatLimiter, requireAuth, upload.array("files", 5), async 
           if (!block.toolUse) continue;
           const { toolUseId, name, input } = block.toolUse;
           try {
-            if (name !== "compute_tax") throw new Error(`Unknown tool: ${name}`);
+            let result;
+            if (name === "compute_tax") result = computeTax(input);
+            else if (name === "recommend_itr_form") result = recommendItrForm(input);
+            else if (name === "compute_advance_tax_interest") result = computeAdvanceTaxInterest(input);
+            else throw new Error(`Unknown tool: ${name}`);
             toolResults.push({
-              toolResult: { toolUseId, content: [{ json: computeTax(input) }], status: "success" },
+              toolResult: { toolUseId, content: [{ json: result }], status: "success" },
             });
           } catch (err) {
             toolResults.push({
