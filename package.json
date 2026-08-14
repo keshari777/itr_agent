@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test:engine": "node lib/taxEngine.test.js"
+    "test:engine": "node lib/taxEngine.test.js",
+    "test:pdf": "node lib/pdfText.test.js",
+    "test": "npm run test:engine && npm run test:pdf"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.1090.0",
